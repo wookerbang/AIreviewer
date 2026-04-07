@@ -1,0 +1,15 @@
+// 工程图纸审查流程
+digraph {
+	A [label="输入: 图纸页码"]
+	B [label="动态问题生成器"]
+	C [label="视觉检查 (Qwen-VL-Max)"]
+	D [label="国标条款检索"]
+	E [label="综合研判"]
+	F [label="输出: 审查报告"]
+	A -> B [label="图纸页码输入"]
+	B -> C [label="生成审查问题"]
+	B -> D [label="调用国标检索"]
+	C -> E [label="视觉证据"]
+	D -> E [label="标准条款"]
+	E -> F [label="输出审查结论"]
+}
