@@ -69,11 +69,28 @@
 - VLM：证据定位与核验，不纳入本版训练主线
 
 ## 快速启动
+Python 版本要求：
+
+- 文本训练主线要求 `Python 3.10+`
+- 推荐直接使用 `Python 3.10` 或 `Python 3.11`
+- 不建议在 `conda base` 的 `Python 3.8` 环境里运行
+
 安装依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
+
+如果你当前只是想体验文本侧 `SFT -> DPO -> GRPO`，优先安装训练专用依赖：
+
+```bash
+pip install -r requirements-train.txt
+```
+
+说明：
+
+- [requirements.txt](/home/booker/AIreviewer/requirements.txt) 是完整项目依赖，包含 `chromadb / paddleocr / streamlit` 等
+- [requirements-train.txt](/home/booker/AIreviewer/requirements-train.txt) 是训练机最小依赖，不包含 UI、OCR、RAG 索引等可选模块
 
 启动工作台：
 
