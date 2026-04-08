@@ -52,6 +52,10 @@ def _stage_prefix(args) -> list[str]:
     return [sys.executable]
 
 
+def _stage_entry(module_name: str) -> list[str]:
+    return ["-m", module_name]
+
+
 def _stage_logging_dir(args, stage_name: str) -> str | None:
     if not args.logging_dir:
         return None
@@ -117,7 +121,7 @@ def main() -> None:
 
     sft_command = [
         *stage_prefix,
-        str(ROOT / "train" / "sft_train.py"),
+        *_stage_entry("train.sft_train"),
         "--output-dir",
         str(sft_output),
         *common_args,
@@ -132,7 +136,7 @@ def main() -> None:
 
     dpo_command = [
         *stage_prefix,
-        str(ROOT / "train" / "dpo_train.py"),
+        *_stage_entry("train.dpo_train"),
         "--output-dir",
         str(dpo_output),
         "--bundle",
@@ -174,7 +178,7 @@ def main() -> None:
 
     grpo_command = [
         *stage_prefix,
-        str(ROOT / "train" / "grpo_train.py"),
+        *_stage_entry("train.grpo_train"),
         "--output-dir",
         str(grpo_output),
         "--bundle",
